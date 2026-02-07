@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Client — Tom Menand</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --accent: #e85a3c;
+            --accent-light: #fef3f1;
+            --gray-50: #fafafa;
+            --gray-100: #f5f5f5;
+            --gray-200: #e5e5e5;
+            --gray-300: #d4d4d4;
+            --gray-400: #a3a3a3;
+            --gray-500: #737373;
+            --gray-600: #525252;
+            --gray-700: #404040;
+            --gray-800: #262626;
+            --gray-900: #171717;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-900);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ========== UTILITIES ========== */
+        .hidden { display: none !important; }
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        .slide-up { animation: slideUp 0.5s ease-out forwards; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .loading-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        /* ========== LOGIN PAGE ========== */
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            background: linear-gradient(180deg, var(--gray-50) 0%, var(--gray-100) 100%);
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.125rem;
+        }
+
+        .brand-name {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--gray-700);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.375rem 0.875rem;
+            background: var(--accent-light);
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: 9999px;
+            margin-bottom: 1rem;
+        }
+
+        .badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        .login-title {
+            font-size: 1.875rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+            color: var(--gray-900);
+        }
+
+        .login-subtitle {
+            font-size: 1rem;
+            color: var(--gray-500);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            font-size: 1.125rem;
+            font-weight: 500;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            background: white;
+            color: var(--gray-900);
+            transition: all 0.2s ease;
+            text-align: center;
+            letter-spacing: 0.1em;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-light);
+        }
+
+        .input-field::placeholder {
+            color: var(--gray-400);
+            letter-spacing: normal;
+        }
+
+        .input-field.error {
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            text-align: center;
+            display: none;
+        }
+
+        .error-message.visible {
+            display: block;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--gray-800);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .social-proof {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .avatar-group {
+            display: flex;
+        }
+
+        .avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent) 0%, #f97316 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.625rem;
+            font-weight: 700;
+            border: 2px solid white;
+            margin-left: -8px;
+        }
+
+        .avatar:first-child {
+            margin-left: 0;
+        }
+
+        .social-proof-text {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+        }
+
+        /* ========== WELCOME PAGE ========== */
+        .page {
+            min-height: 100vh;
+            display: none;
+            padding: 1.5rem;
+        }
+
+        .page.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .welcome-page {
+            align-items: center;
+            justify-content: center;
+        }
+
+        .welcome-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .welcome-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .welcome-title .accent {
+            color: var(--accent);
+        }
+
+        .welcome-text {
+            color: var(--gray-500);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--gray-50);
+            border-radius: 12px;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            background: white;
+            border: 2px solid var(--gray-200);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-title {
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 0.25rem;
+        }
+
+        .step-desc {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+        }
+
+        /* ========== PREVIEW PAGE ========== */
+        .preview-page {
+            padding: 0;
+            background: var(--gray-100);
+        }
+
+        .preview-header {
+            background: white;
+            border-bottom: 1px solid var(--gray-200);
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .preview-title-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .preview-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .client-badge {
+            padding: 0.375rem 0.875rem;
+            background: var(--gray-100);
+            color: var(--gray-600);
+            font-size: 0.875rem;
+            font-weight: 500;
+            border-radius: 9999px;
+        }
+
+        .device-switcher {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            background: var(--gray-100);
+            padding: 0.25rem;
+            border-radius: 10px;
+        }
+
+        .device-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            background: transparent;
+            color: var(--gray-500);
+            font-size: 0.875rem;
+            font-weight: 500;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .device-btn:hover {
+            color: var(--gray-700);
+        }
+
+        .device-btn.active {
+            background: white;
+            color: var(--gray-900);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .device-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .preview-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            border-radius: 8px;
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--gray-700);
+            border: 1px solid var(--gray-200);
+        }
+
+        .btn-outline:hover {
+            background: var(--gray-50);
+            border-color: var(--gray-300);
+        }
+
+        .preview-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            overflow: auto;
+        }
+
+        .device-frame {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .device-frame.desktop {
+            width: 100%;
+            max-width: 1280px;
+            height: 80vh;
+        }
+
+        .device-frame.tablet {
+            width: 768px;
+            height: 80vh;
+        }
+
+        .device-frame.mobile {
+            width: 375px;
+            height: 80vh;
+            border-radius: 40px;
+            border: 8px solid var(--gray-800);
+        }
+
+        .site-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .preview-nav {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 1rem;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            padding: 0.875rem 2rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 0.9375rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        /* ========== RATING PAGE ========== */
+        .rating-page {
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rating-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: var(--shadow-xl);
+            text-align: center;
+        }
+
+        .rating-emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .rating-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .rating-subtitle {
+            color: var(--gray-500);
+            margin-bottom: 2rem;
+        }
+
+        .rating-scale {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .rating-btn {
+            width: 44px;
+            height: 44px;
+            border: 2px solid var(--gray-200);
+            background: white;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray-600);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .rating-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .rating-btn.selected {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .rating-feedback {
+            display: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .rating-feedback.visible {
+            display: block;
+        }
+
+        .rating-feedback-title {
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .rating-feedback textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            font-size: 1rem;
+            resize: vertical;
+            min-height: 120px;
+            font-family: inherit;
+        }
+
+        .rating-feedback textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        /* ========== UPLOAD PAGE ========== */
+        .upload-page {
+            align-items: center;
+            justify-content: center;
+        }
+
+        .upload-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 520px;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .upload-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-subtitle {
+            color: var(--gray-500);
+            margin-bottom: 2rem;
+        }
+
+        .dropzone {
+            border: 2px dashed var(--gray-300);
+            border-radius: 16px;
+            padding: 3rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 1.5rem;
+        }
+
+        .dropzone:hover,
+        .dropzone.dragover {
+            border-color: var(--accent);
+            background: var(--accent-light);
+        }
+
+        .dropzone-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--gray-100);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+        .dropzone-icon svg {
+            width: 28px;
+            height: 28px;
+            color: var(--gray-500);
+        }
+
+        .dropzone-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .dropzone-hint {
+            font-size: 0.875rem;
+            color: var(--gray-400);
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .photo-item {
+            aspect-ratio: 1;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            background: var(--gray-100);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-remove {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            width: 24px;
+            height: 24px;
+            background: rgba(0,0,0,0.5);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+        }
+
+        .photo-counter {
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--gray-500);
+            margin-bottom: 1.5rem;
+        }
+
+        /* ========== DONE PAGE ========== */
+        .done-page {
+            align-items: center;
+            justify-content: center;
+        }
+
+        .done-card {
+            background: white;
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: var(--shadow-xl);
+            text-align: center;
+        }
+
+        .done-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .done-icon svg {
+            width: 40px;
+            height: 40px;
+            color: white;
+        }
+
+        .done-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .done-text {
+            color: var(--gray-500);
+            margin-bottom: 2rem;
+        }
+
+        .timeline {
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+
+        .timeline-date {
+            width: 60px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .timeline-content {
+            flex: 1;
+        }
+
+        .timeline-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-desc {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .login-card,
+            .welcome-card,
+            .rating-card,
+            .upload-card,
+            .done-card {
+                padding: 1.75rem;
+                border-radius: 20px;
+            }
+
+            .login-title {
+                font-size: 1.5rem;
+            }
+
+            .welcome-title {
+                font-size: 1.625rem;
+            }
+
+            .preview-header {
+                flex-wrap: wrap;
+                padding: 0.75rem 1rem;
+            }
+
+            .preview-title-group {
+                width: 100%;
+                order: 1;
+            }
+
+            .device-switcher {
+                order: 2;
+                margin: 0 auto;
+            }
+
+            .preview-actions {
+                order: 3;
+                width: 100%;
+                justify-content: flex-end;
+            }
+
+            .device-frame.desktop,
+            .device-frame.tablet,
+            .device-frame.mobile {
+                width: 100%;
+                height: 70vh;
+                border-radius: 16px;
+                border: none;
+            }
+
+            .preview-nav {
+                bottom: 1rem;
+                left: 1rem;
+                right: 1rem;
+                transform: none;
+            }
+
+            .nav-btn {
+                flex: 1;
+            }
+
+            .photo-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page {
+                padding: 1rem;
+            }
+
+            .device-switcher {
+                gap: 0.125rem;
+            }
+
+            .device-btn {
+                padding: 0.375rem 0.75rem;
+                font-size: 0.75rem;
+            }
+
+            .device-btn span {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== LOGIN PAGE ========== -->
+    <div class="login-page" id="loginPage">
+        <div class="login-card slide-up">
+            <div class="brand">
+                <div class="brand-logo">T</div>
+                <span class="brand-name">Tom Menand</span>
+            </div>
+            
+            <div class="badge">Espace Personnel</div>
+            <h1 class="login-title">Votre espace a été préparé</h1>
+            <p class="login-subtitle">Entrez le code reçu pour accéder à votre espace dédié.</p>
+            
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    class="input-field" 
+                    id="passwordInput" 
+                    placeholder="Votre code d'accès"
+                    maxlength="10"
+                    autocomplete="off"
+                >
+                <p class="error-message" id="errorMessage">Code invalide. Veuillez réessayer.</p>
+            </div>
+            
+            <button class="btn btn-primary" id="loginBtn" onclick="handleLogin()">
+                Accéder à mon espace
+            </button>
+            
+            <div class="social-proof">
+                <div class="avatar-group">
+                    <div class="avatar">C</div>
+                    <div class="avatar">M</div>
+                    <div class="avatar">P</div>
+                    <div class="avatar">L</div>
+                </div>
+                <span class="social-proof-text">Rejoint par 40+ professionnels</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== WELCOME PAGE ========== -->
+    <div class="page welcome-page" id="welcomePage">
+        <div class="welcome-card">
+            <div class="badge">Bienvenue</div>
+            <h1 class="welcome-title">Bonjour <span class="accent" id="clientName">Marie</span></h1>
+            <p class="welcome-text">
+                On a préparé votre espace. En 3 minutes, vous allez nous donner tout ce qu'il faut pour créer un site qui vous ressemble.
+            </p>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">Voir votre site actuel</div>
+                        <div class="step-desc">tel que vos clients le voient</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">Évaluer et nous dire</div>
+                        <div class="step-desc">ce que vous aimeriez améliorer</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">Envoyer vos photos</div>
+                        <div class="step-desc">on s'occupe du reste</div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" onclick="goToPreview()">
+                C'est parti →
+            </button>
+        </div>
+    </div>
+
+    <!-- ========== PREVIEW PAGE ========== -->
+    <div class="page preview-page" id="previewPage">
+        <div class="preview-header">
+            <div class="preview-title-group">
+                <span class="preview-title">Votre site actuel</span>
+                <span class="client-badge" id="clientBadge">Creche Tarnier</span>
+            </div>
+            
+            <div class="device-switcher">
+                <button class="device-btn active" onclick="setDevice('desktop')" id="btnDesktop">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="3" width="20" height="14" rx="2"/>
+                        <line x1="8" y1="21" x2="16" y2="21"/>
+                        <line x1="12" y1="17" x2="12" y2="21"/>
+                    </svg>
+                    <span>Desktop</span>
+                </button>
+                <button class="device-btn" onclick="setDevice('tablet')" id="btnTablet">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="4" y="2" width="16" height="20" rx="2"/>
+                    </svg>
+                    <span>Tablet</span>
+                </button>
+                <button class="device-btn" onclick="setDevice('mobile')" id="btnMobile">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="6" y="2" width="12" height="20" rx="2"/>
+                    </svg>
+                    <span>Mobile</span>
+                </button>
+            </div>
+            
+            <div class="preview-actions">
+                <button class="btn btn-sm btn-outline" onclick="goBack()">← Retour</button>
+                <button class="btn btn-sm btn-primary" onclick="goToRating()">Continuer →</button>
+            </div>
+        </div>
+        
+        <div class="preview-container">
+            <div class="device-frame desktop" id="deviceFrame">
+                <iframe class="site-iframe" id="siteIframe" src=""></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== RATING PAGE ========== -->
+    <div class="page rating-page" id="ratingPage">
+        <div class="rating-card">
+            <div class="rating-emoji" id="ratingEmoji">🤔</div>
+            <h2 class="rating-title">Comment évaluez-vous votre site actuel ?</h2>
+            <p class="rating-subtitle">Sur une échelle de 1 à 10</p>
+            
+            <div class="rating-scale">
+                <button class="rating-btn" onclick="setRating(1)">1</button>
+                <button class="rating-btn" onclick="setRating(2)">2</button>
+                <button class="rating-btn" onclick="setRating(3)">3</button>
+                <button class="rating-btn" onclick="setRating(4)">4</button>
+                <button class="rating-btn" onclick="setRating(5)">5</button>
+                <button class="rating-btn" onclick="setRating(6)">6</button>
+                <button class="rating-btn" onclick="setRating(7)">7</button>
+                <button class="rating-btn" onclick="setRating(8)">8</button>
+                <button class="rating-btn" onclick="setRating(9)">9</button>
+                <button class="rating-btn" onclick="setRating(10)">10</button>
+            </div>
+            
+            <div class="rating-feedback" id="ratingFeedback">
+                <p class="rating-feedback-title" id="feedbackTitle">Qu'est-ce qui le ferait passer à 10 ?</p>
+                <textarea id="feedbackText" placeholder="Dites-nous ce qui vous manque..."></textarea>
+            </div>
+            
+            <button class="btn btn-primary" onclick="goToUpload()">
+                Continuer →
+            </button>
+        </div>
+    </div>
+
+    <!-- ========== UPLOAD PAGE ========== -->
+    <div class="page upload-page" id="uploadPage">
+        <div class="upload-card">
+            <h2 class="upload-title">Envoyez vos photos</h2>
+            <p class="upload-subtitle">2 à 10 photos de votre activité</p>
+            
+            <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+                <div class="dropzone-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                </div>
+                <p class="dropzone-title">Glissez-déposez vos photos ici</p>
+                <p class="dropzone-hint">ou cliquez pour parcourir</p>
+                <input type="file" id="fileInput" multiple accept="image/*" style="display: none;">
+            </div>
+            
+            <div class="photo-grid" id="photoGrid"></div>
+            
+            <p class="photo-counter" id="photoCounter">0 photo sélectionnée</p>
+            
+            <button class="btn btn-primary" onclick="finish()">
+                Terminer →
+            </button>
+        </div>
+    </div>
+
+    <!-- ========== DONE PAGE ========== -->
+    <div class="page done-page" id="donePage">
+        <div class="done-card">
+            <div class="done-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="20 6 9 17 4 12"/>
+                </svg>
+            </div>
+            <h2 class="done-title">Parfait, c'est tout bon !</h2>
+            <p class="done-text">On a tout ce qu'il faut. Voici la suite :</p>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">J+2</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Maquette personnalisée</div>
+                        <div class="timeline-desc">Vous recevez une première version sur-mesure</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">J+5</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Site en ligne</div>
+                        <div class="timeline-desc">Après vos retours, votre nouveau site est publié</div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" onclick="location.reload()">
+                Fermer
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ========== CLIENT CONFIGURATION ==========
+        // Add new clients here: password -> folder mapping
+        const CLIENTS = {
+            'crecheT391': {
+                name: 'Marie',
+                business: 'Creche Tarnier',
+                folder: 'sites/creche'
+            }
+            // Add more clients:
+            // 'client2pass': { name: 'Jean', business: 'Business Name', folder: 'sites/client2' },
+        };
+
+        // ========== STATE ==========
+        let currentClient = null;
+        let currentRating = 0;
+        let uploadedPhotos = [];
+
+        // ========== LOGIN ==========
+        function handleLogin() {
+            const input = document.getElementById('passwordInput');
+            const password = input.value.trim();
+            const errorMsg = document.getElementById('errorMessage');
+            
+            if (CLIENTS[password]) {
+                currentClient = CLIENTS[password];
+                showPage('welcomePage');
+                document.getElementById('clientName').textContent = currentClient.name;
+                document.getElementById('clientBadge').textContent = currentClient.business;
+                
+                // Pre-load the site
+                document.getElementById('siteIframe').src = currentClient.folder + '/index.html';
+            } else {
+                input.classList.add('error');
+                errorMsg.classList.add('visible');
+                setTimeout(() => {
+                    input.classList.remove('error');
+                    errorMsg.classList.remove('visible');
+                }, 2000);
+            }
+        }
+
+        document.getElementById('passwordInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleLogin();
+        });
+
+        // ========== NAVIGATION ==========
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('loginPage').style.display = 'none';
+            
+            const page = document.getElementById(pageId);
+            page.classList.add('active');
+            page.classList.add('fade-in');
+        }
+
+        function goToPreview() {
+            showPage('previewPage');
+        }
+
+        function goToRating() {
+            showPage('ratingPage');
+        }
+
+        function goToUpload() {
+            showPage('uploadPage');
+        }
+
+        function goBack() {
+            showPage('welcomePage');
+        }
+
+        function finish() {
+            showPage('donePage');
+        }
+
+        // ========== DEVICE SWITCHER ==========
+        function setDevice(device) {
+            const frame = document.getElementById('deviceFrame');
+            const buttons = document.querySelectorAll('.device-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            document.getElementById('btn' + device.charAt(0).toUpperCase() + device.slice(1)).classList.add('active');
+            
+            frame.className = 'device-frame ' + device;
+        }
+
+        // ========== RATING ==========
+        function setRating(rating) {
+            currentRating = rating;
+            
+            document.querySelectorAll('.rating-btn').forEach((btn, i) => {
+                btn.classList.toggle('selected', i < rating);
+            });
+            
+            const emoji = document.getElementById('ratingEmoji');
+            const feedback = document.getElementById('ratingFeedback');
+            const feedbackTitle = document.getElementById('feedbackTitle');
+            
+            const emojis = ['😡', '😠', '😞', '😟', '😐', '🙂', '😊', '😃', '😄', '🤩'];
+            emoji.textContent = emojis[rating - 1];
+            
+            feedback.classList.add('visible');
+            
+            if (rating >= 8) {
+                feedbackTitle.textContent = 'Super ! Qu\'est-ce que vous aimez le plus ?';
+            } else if (rating >= 5) {
+                feedbackTitle.textContent = 'Qu\'est-ce qui le ferait passer à 10 ?';
+            } else {
+                feedbackTitle.textContent = 'Qu\'est-ce qui ne va pas selon vous ?';
+            }
+        }
+
+        // ========== FILE UPLOAD ==========
+        const dropzone = document.getElementById('dropzone');
+        const fileInput = document.getElementById('fileInput');
+        const photoGrid = document.getElementById('photoGrid');
+        const photoCounter = document.getElementById('photoCounter');
+
+        dropzone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropzone.classList.add('dragover');
+        });
+
+        dropzone.addEventListener('dragleave', () => {
+            dropzone.classList.remove('dragover');
+        });
+
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('dragover');
+            handleFiles(e.dataTransfer.files);
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            handleFiles(e.target.files);
+        });
+
+        function handleFiles(files) {
+            Array.from(files).forEach(file => {
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        uploadedPhotos.push(e.target.result);
+                        renderPhotos();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        function renderPhotos() {
+            photoGrid.innerHTML = uploadedPhotos.map((photo, i) => `
+                <div class="photo-item">
+                    <img src="${photo}" alt="Photo ${i + 1}">
+                    <button class="photo-remove" onclick="removePhoto(${i})">×</button>
+                </div>
+            `).join('');
+            
+            const count = uploadedPhotos.length;
+            photoCounter.textContent = count === 0 ? 'Aucune photo' : 
+                                       count === 1 ? '1 photo sélectionnée' : 
+                                       `${count} photos sélectionnées`;
+        }
+
+        function removePhoto(index) {
+            uploadedPhotos.splice(index, 1);
+            renderPhotos();
+        }
+    </script>
+</body>
+</html>
